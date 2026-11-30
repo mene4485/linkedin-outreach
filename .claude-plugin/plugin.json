@@ -1,6 +1,6 @@
 {
   "name": "linkedin-outreach",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Job-search networking on LinkedIn, done for you: give Claude the companies you want to join, and it finds the right people, writes a short honest note, and sends the invitations from your account after you approve the plan.",
   "author": {
     "name": "Menelik Nouvellon",

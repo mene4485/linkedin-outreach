@@ -51,7 +51,14 @@ These exist because breaking them costs the user something real: their account, 
 
 **Find a browser.** Check which browser tools you have: the built-in browser (`mcp__Claude_Browser__*`) or Claude in Chrome (`mcp__claude-in-chrome__*`). Load deferred tools with one ToolSearch call. If neither is available, tell the user in one sentence that you can't open LinkedIn from here, so you'll prepare everything for them to click through themselves, and switch to **No-browser mode** (end of this file). If they'd rather have it done for them, tell them it works in the Claude desktop app's Code tab, which has a built-in browser.
 
-**Log in.** Open `https://www.linkedin.com/feed/`. If it isn't logged in, tell the user something like: "I've opened LinkedIn in the browser panel. Please log in there as you normally would, then tell me when you're done." In the desktop app, if the browser panel is hidden, ask them to show it.
+**Open the browser where the user can see it.** The user should be able to watch every step live: it builds trust, lets them stop you at any moment, and lets them handle logins. So before any LinkedIn work, put the browser on their screen:
+
+- Built-in browser: open LinkedIn with `preview_start` and `url` set to `https://www.linkedin.com/feed/`. That opens the browser panel beside the chat. Then call `tabs_context`. If it says the panel is hidden, ask the user to show it ("Click the browser icon at the top right so you can watch along") and wait until it's visible. Work in that one visible tab: don't open background tabs, and if you ever must, bring your tab to the front with `tabs_select`.
+- Claude in Chrome: open LinkedIn in a new tab of their Chrome, and ask them to keep that Chrome window visible next to Claude.
+
+Then tell the user, in one line, that they can follow along live and stop you anytime. For example: "LinkedIn is open in the browser panel on the right. You can watch everything I do, and tell me to stop at any time."
+
+**Log in.** If LinkedIn isn't logged in, say something like: "Please log in to LinkedIn in the browser panel as you normally would, then tell me when you're done." Wait, then continue.
 
 **Build or load the profile.** If `outreach/profile.md` exists, read it and briefly confirm it is still right ("Still looking for product roles in London, with the same note?"). If it doesn't, build it:
 

@@ -11,7 +11,7 @@
       "name": "linkedin-outreach",
       "source": "./",
       "description": "Give Claude the companies you want to join; it finds the right people on LinkedIn, writes an honest note, and sends invitations after you approve.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity",
       "author": { "name": "Menelik Nouvellon" }
     }

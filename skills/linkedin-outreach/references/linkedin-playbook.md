@@ -14,8 +14,9 @@ The mechanics that worked across 150+ real invitations with no warnings, and the
 ## 1. Browser setup
 
 - Use whichever browser tool is available. Prefer the built-in pane (`mcp__Claude_Browser__*`) and fall back to Claude in Chrome (`mcp__claude-in-chrome__*`). Both have `navigate`, a JavaScript tool, `computer` (screenshot, type) and `browser_batch`. Load deferred tools in one ToolSearch call.
-- Open `https://www.linkedin.com/feed/` first. If it shows a login or checkpoint page, ask the user to sign in themselves in that browser, then continue.
-- **The built-in pane can be hidden.** A hidden pane runs as a background page, and LinkedIn lazy-renders, so job pages and long lists come back empty. If text comes back empty or very short, take a screenshot (that forces a render), then scroll with JS and read again. If it's still blank, ask the user to show the pane.
+- **Keep the browser visible to the user.** In the built-in pane, start with `preview_start` and `url` = `https://www.linkedin.com/feed/`, which opens the panel beside the chat. Check `tabs_context`: if the pane is hidden, ask the user to show it before going on. Do everything in that one fronted tab, so the user sees each page as you open it. With Claude in Chrome, ask the user to keep the Chrome window visible.
+- If LinkedIn shows a login or checkpoint page, ask the user to sign in themselves in that browser, then continue.
+- **A hidden pane also breaks reading.** A hidden pane runs as a background page, and LinkedIn lazy-renders, so job pages and long lists come back empty. That's one more reason to keep it visible. If text still comes back empty or very short, take a screenshot (that forces a render), then scroll with JS and read again.
 - In JavaScript, use `await new Promise(r=>setTimeout(r,ms))` for waits. The last expression is returned, so end with `JSON.stringify({...})` to get compact output.
 
 ## 2. URLs
