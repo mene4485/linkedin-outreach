@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "linkedin-outreach",
+  "description": "LinkedIn networking for your job search, done by Claude.",
+  "owner": {
+    "name": "Menelik Nouvellon",
+    "url": "https://github.com/mene4485"
+  },
+  "plugins": [
+    {
+      "name": "linkedin-outreach",
+      "source": "./",
+      "description": "Give Claude the companies you want to join; it finds the right people on LinkedIn, writes an honest note, and sends invitations after you approve.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "author": { "name": "Menelik Nouvellon" }
+    }
+  ]
+}
